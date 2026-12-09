@@ -1,20 +1,22 @@
 import type { Metadata } from 'next';
 import { AboutHero, HowIWork, OutsideWork } from '@/components/sections/about';
 import { ExperienceSection } from '@/components/sections/home';
+import { openGraph, siteUrl } from '@/utils/seo';
+
+const title = 'About Peter Okerulu | Software Developer & Project Manager';
+const description =
+  'About Peter Okerulu: a software developer and project manager since 2020, working across frontend (React, Next.js), backend (NestJS, PostgreSQL) and delivery.';
 
 export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'Learn about Peter Okerulu — a frontend engineer with years of experience building scalable interfaces using React, Next.js, TypeScript, and Tailwind CSS.',
-  alternates: {
-    canonical: 'https://www.oduchep.com/about',
-  },
-  openGraph: {
-    title: 'About Peter Okerulu | Frontend Engineer',
-    description:
-      'Learn about Peter Okerulu — a frontend engineer with years of experience building scalable interfaces using React, Next.js, TypeScript, and Tailwind CSS.',
-    url: 'https://www.oduchep.com/about',
-  },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: `${siteUrl}/about` },
+  openGraph: openGraph({
+    type: 'profile',
+    title,
+    description,
+    url: `${siteUrl}/about`,
+  }),
 };
 
 const breadcrumbSchema = {

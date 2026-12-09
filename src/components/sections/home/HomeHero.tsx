@@ -13,7 +13,7 @@ const HomeHero = () => {
   const facts = [
     { label: 'Currently', value: 'Lead Frontend Engineer at MAJFintech' },
     { label: 'Experience', value: `${years} years, since 2020` },
-    { label: 'Focus', value: 'Fintech, SaaS, retail and hospitality' },
+    { label: 'Roles', value: 'Frontend, backend and project lead' },
     { label: 'Stack', value: 'React, Next.js, NestJS, TypeScript' },
   ];
 
@@ -35,7 +35,7 @@ const HomeHero = () => {
           className='rise mt-8 max-w-5xl text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance'
           style={delay(1)}
         >
-          Frontend engineer who takes products from{' '}
+          Software developer who takes products from{' '}
           <em className='font-serif font-normal tracking-[-0.02em]'>
             plan to production.
           </em>
@@ -46,9 +46,9 @@ const HomeHero = () => {
             className='rise text-muted text-lg leading-relaxed text-pretty md:col-span-6'
             style={delay(2)}
           >
-            I&apos;m Peter Okerulu. I lead projects, build the interface, and
-            extend the API when the product needs it — for fintech, retail and
-            hospitality teams.
+            I&apos;m Peter Okerulu, a full-stack developer and project manager.
+            I lead projects, build the frontend, and extend the backend API when
+            the product needs it — for fintech, retail and hospitality teams.
           </p>
 
           <div

@@ -2,20 +2,21 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/elements';
 import { ProjectRow } from '@/components/widgets';
 import { Projects } from '@/utils/data';
+import { openGraph, siteUrl } from '@/utils/seo';
+
+const title = 'Work: Full-Stack, Frontend & Backend Projects';
+const description =
+  'Projects by Peter Okerulu, software developer and project manager: full-stack builds, frontend apps and NestJS APIs for fintech, SaaS, retail and hospitality.';
 
 export const metadata: Metadata = {
-  title: 'Work',
-  description:
-    'Browse the full portfolio of projects by Peter Okerulu — spanning fintech, SaaS, marketplaces, and personal builds, all crafted with React and Next.js.',
-  alternates: {
-    canonical: 'https://www.oduchep.com/work',
-  },
-  openGraph: {
-    title: 'Work | Peter Okerulu',
-    description:
-      'Browse the full portfolio of projects by Peter Okerulu — spanning fintech, SaaS, marketplaces, and personal builds, all crafted with React and Next.js.',
-    url: 'https://www.oduchep.com/work',
-  },
+  title,
+  description,
+  alternates: { canonical: `${siteUrl}/work` },
+  openGraph: openGraph({
+    title: `${title} | Peter Okerulu`,
+    description,
+    url: `${siteUrl}/work`,
+  }),
 };
 
 const breadcrumbSchema = {

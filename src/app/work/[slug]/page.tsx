@@ -4,8 +4,7 @@ import { notFound } from 'next/navigation';
 import { CaseStudy } from '@/components/sections/work';
 import { getProject, Projects } from '@/utils/data';
 import { canEmbed } from '@/utils/embed';
-
-const siteUrl = 'https://www.oduchep.com';
+import { openGraph, siteUrl } from '@/utils/seo';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,16 +19,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) return {};
 
   const url = `${siteUrl}/work/${project.slug}`;
+  const title = `${project.name} Case Study`;
   return {
-    title: project.name,
+    title,
     description: project.summary,
+    keywords: [...project.stack, project.role ?? 'Software Developer'],
     alternates: { canonical: url },
-    openGraph: {
-      title: `${project.name} | Peter Okerulu`,
+    openGraph: openGraph({
+      type: 'article',
+      title: `${title} | Peter Okerulu`,
       description: project.summary,
       url,
       images: [{ url: project.image.src, alt: `${project.name} screenshot` }],
-    },
+    }),
   };
 }
 

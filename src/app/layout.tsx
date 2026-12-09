@@ -3,6 +3,15 @@ import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { Footer, Header } from '@/components/sections/layout';
 import { ContactSection } from '@/components/widgets';
+import { externalRoutes } from '@/utils/PortfolioRoutes';
+import {
+  keywords,
+  openGraph,
+  roles,
+  siteDescription,
+  siteTitle,
+  siteUrl,
+} from '@/utils/seo';
 
 const geist = Geist({
   variable: '--font-geist',
@@ -21,50 +30,26 @@ const instrumentSerif = Instrument_Serif({
   style: ['normal', 'italic'],
 });
 
-const siteUrl = 'https://www.oduchep.com';
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Peter Okerulu | Frontend Engineer',
+    default: siteTitle,
     template: '%s | Peter Okerulu',
   },
-  description:
-    'Peter Okerulu — frontend engineer from Port Harcourt, Nigeria, building polished products for fintech and SaaS with React, Next.js, and TypeScript.',
-  keywords: [
-    'Peter Okerulu',
-    'frontend engineer',
-    'React developer',
-    'Next.js developer',
-    'TypeScript',
-    'web developer Nigeria',
-    'UI engineer',
-    'portfolio',
-  ],
+  description: siteDescription,
+  keywords,
   authors: [{ name: 'Peter Okerulu', url: siteUrl }],
   creator: 'Peter Okerulu',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
+  openGraph: openGraph({
     url: siteUrl,
-    siteName: "Peter Okerulu's Portfolio",
-    title: 'Peter Okerulu | Frontend Engineer',
-    description:
-      'Peter Okerulu — frontend engineer from Port Harcourt, Nigeria, building polished products for fintech and SaaS with React, Next.js, and TypeScript.',
-    images: [
-      {
-        url: '/assets/images/peter_headshot.png',
-        width: 640,
-        height: 640,
-        alt: 'Peter Okerulu — Frontend Engineer',
-      },
-    ],
-  },
+    title: siteTitle,
+    description: siteDescription,
+  }),
   twitter: {
     card: 'summary_large_image',
-    title: 'Peter Okerulu | Frontend Engineer',
-    description:
-      'Peter Okerulu — frontend engineer from Port Harcourt, Nigeria, building polished products for fintech and SaaS with React, Next.js, and TypeScript.',
+    title: siteTitle,
+    description: siteDescription,
+    creator: '@JuanPedro_Mario',
     images: ['/assets/images/peter_headshot.png'],
   },
   robots: {
@@ -86,25 +71,73 @@ export const metadata: Metadata = {
   },
 };
 
-const personSchema = {
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Peter Okerulu',
-  url: siteUrl,
-  jobTitle: 'Frontend Engineer',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'MAJFintech',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Port Harcourt',
-    addressCountry: 'NG',
-  },
-  sameAs: [
-    'https://github.com/Oduchep',
-    'https://www.linkedin.com/in/peter-okerulu/',
-    'https://x.com/JuanPedro_Mario',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Peter Okerulu',
+      alternateName: [
+        'Peter Okerulu Portfolio',
+        'Oduchep',
+        'Peter Okerulu, Software Developer',
+      ],
+      description: siteDescription,
+      publisher: { '@id': `${siteUrl}/#person` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Peter Okerulu',
+      url: siteUrl,
+      image: `${siteUrl}/assets/images/peter_headshot.png`,
+      description: siteDescription,
+      jobTitle: roles,
+      hasOccupation: roles.map((name) => ({
+        '@type': 'Occupation',
+        name,
+        occupationLocation: { '@type': 'Country', name: 'Nigeria' },
+      })),
+      knowsAbout: [
+        'Software Development',
+        'Frontend Development',
+        'Backend Development',
+        'Full-Stack Development',
+        'Project Management',
+        'Agile Delivery',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'JavaScript',
+        'NestJS',
+        'Node.js',
+        'PostgreSQL',
+        'Redis',
+        'REST APIs',
+        'Tailwind CSS',
+        'Fintech',
+        'SaaS',
+        'Point of Sale Systems',
+      ],
+      worksFor: {
+        '@type': 'Organization',
+        name: 'MAJFintech',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Port Harcourt',
+        addressRegion: 'Rivers',
+        addressCountry: 'NG',
+      },
+      sameAs: [
+        externalRoutes.GITHUB,
+        externalRoutes.LINKEDIN,
+        externalRoutes.TWITTER,
+      ],
+    },
   ],
 };
 
@@ -127,7 +160,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type='application/ld+json'
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body
