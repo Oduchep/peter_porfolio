@@ -29,6 +29,8 @@ export interface ProjectType {
   highlights?: string[];
   github_link?: string;
   project_link?: string;
+  /** Date the case study last changed (YYYY-MM-DD), for the sitemap. */
+  updated?: string;
 }
 
 export interface TestimonialType {
