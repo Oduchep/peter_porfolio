@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { Projects } from '@/utils/data';
-
-const siteUrl = 'https://www.oduchep.com';
+import { siteUrl } from '@/utils/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

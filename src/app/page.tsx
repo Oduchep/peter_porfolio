@@ -5,22 +5,17 @@ import {
   SelectedWork,
   TestimonialsSection,
 } from '@/components/sections/home';
+import { openGraph, siteDescription, siteTitle, siteUrl } from '@/utils/seo';
 
 export const metadata: Metadata = {
-  title: {
-    absolute: 'Peter Okerulu | React & Next.js Frontend Engineer',
-  },
-  description:
-    'Peter Okerulu builds polished digital products — fast, intentional interfaces for fintech, SaaS, and marketplaces with React and Next.js.',
-  alternates: {
-    canonical: 'https://www.oduchep.com',
-  },
-  openGraph: {
-    title: 'Peter Okerulu | React & Next.js Frontend Engineer',
-    description:
-      'Peter Okerulu builds polished digital products — fast, intentional interfaces for fintech, SaaS, and marketplaces with React and Next.js.',
-    url: 'https://www.oduchep.com',
-  },
+  title: { absolute: siteTitle },
+  description: siteDescription,
+  alternates: { canonical: siteUrl },
+  openGraph: openGraph({
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+  }),
 };
 
 export default function Home() {

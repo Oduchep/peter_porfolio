@@ -60,8 +60,8 @@ const HowIWork = () => (
           id='toolkit-title'
           index='02'
           label='Toolkit'
-          title='Modern frontend, used with judgment.'
-          description='Most comfortable building with React and Next.js, styling with Tailwind, and using TypeScript to keep larger codebases reliable as they grow.'
+          title='Frontend to backend, used with judgment.'
+          description='Most comfortable building frontends with React and Next.js, backends with NestJS and PostgreSQL, and using TypeScript across the stack to keep larger codebases reliable as they grow.'
         />
         <dl className='mt-12 md:ml-[25%]'>
           {toolkit.map((t) => (

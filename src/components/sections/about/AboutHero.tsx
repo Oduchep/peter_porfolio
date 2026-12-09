@@ -28,14 +28,16 @@ const AboutHero = () => (
           style={delay(2)}
         >
           <p>
-            I&apos;m Peter Okerulu, a frontend engineer based in Port Harcourt,
-            Nigeria. I build interfaces that look refined and are structured to
-            support growth, collaboration and long-term maintenance.
+            I&apos;m Peter Okerulu, a software developer and project manager
+            based in Port Harcourt, Nigeria. I build frontends that look
+            refined, backends that hold up, and structure both to support
+            growth, collaboration and long-term maintenance.
           </p>
           <p>
             Since starting out in 2020 I&apos;ve worked across agency, contract
-            and startup teams. Today I lead frontend at MAJFintech, where I mix
-            hands-on execution, mentoring and product thinking.
+            and startup teams. Today I lead frontend at MAJFintech, and I run
+            full-stack client projects from planning to launch, mixing hands-on
+            execution, mentoring and project management.
           </p>
         </div>
 
@@ -53,7 +55,7 @@ const AboutHero = () => (
         <div className='border-line bg-surface overflow-hidden rounded-xl border'>
           <Image
             src={PeterHeadshot}
-            alt='Portrait of Peter Okerulu'
+            alt='Portrait of Peter Okerulu, software developer and project manager'
             sizes='(min-width: 768px) 33vw, 100vw'
             placeholder='blur'
             priority
